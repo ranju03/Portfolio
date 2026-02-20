@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBars, FaTimes } from "react-icons/fa";
-import "../index.css"; // Ensure styles are imported if needed specifically
+import { navConfig } from "../data/portfolioData.jsx";
+import "../index.css";
 
 const Navbar = () => {
   const [navData, setNavData] = useState(false);
@@ -18,14 +19,6 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const links = [
-    { title: "Home", link: "#home" },
-    { title: "About", link: "#about" },
-    { title: "Skills", link: "#skills" },
-    { title: "Projects", link: "#projects" },
-    { title: "Contact", link: "#contact" },
-  ];
 
   const toggleNav = () => setNavData(!navData);
 
@@ -49,13 +42,13 @@ const Navbar = () => {
       <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <a href="#" style={{ textDecoration: "none" }}>
           <h2 style={{ fontSize: "1.8rem", margin: 0 }}>
-            Portfolio<span style={{ color: "var(--accent-cyan)" }}>.</span>
+            {navConfig.logo}<span style={{ color: "var(--accent-cyan)" }}>{navConfig.logoAccent}</span>
           </h2>
         </a>
 
         {/* Desktop Menu */}
         <div className="desktop-menu" style={{ display: "flex", gap: "30px" }}>
-          {links.map((item) => (
+          {navConfig.links.map((item) => (
             <a
               key={item.title}
               href={item.link}
@@ -105,14 +98,14 @@ const Navbar = () => {
               overflow: "hidden",
             }}
           >
-            <div 
-                style={{ position: "absolute", top: "25px", right: "20px", fontSize: "2rem", cursor: "pointer" }}
-                onClick={toggleNav}
+            <div
+              style={{ position: "absolute", top: "25px", right: "20px", fontSize: "2rem", cursor: "pointer" }}
+              onClick={toggleNav}
             >
-                <FaTimes />
+              <FaTimes />
             </div>
-            
-            {links.map((item) => (
+
+            {navConfig.links.map((item) => (
               <a
                 key={item.title}
                 href={item.link}

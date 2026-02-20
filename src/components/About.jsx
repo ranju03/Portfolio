@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { personalInfo, aboutConfig } from "../data/portfolioData.jsx";
 
 const About = () => {
     return (
@@ -12,8 +13,8 @@ const About = () => {
                     viewport={{ once: false, amount: 0.2 }}
                     style={{ maxWidth: "1200px", margin: "0 auto" }}
                 >
-                    <h2 style={{ fontSize: "2.5rem", marginBottom: "3rem", textAlign: "center" }}>
-                        <span className="animate-text">About</span> <span className="text-gradient">Me</span>
+                    <h2 style={{ fontSize: "3.2rem", marginBottom: "3rem", textAlign: "center" }}>
+                        <span className="animate-text">{aboutConfig.title.main}</span> <span className="text-gradient">{aboutConfig.title.accent}</span>
                     </h2>
 
                     <div
@@ -41,8 +42,8 @@ const About = () => {
                             style={{ flex: "1 1 300px", display: "flex", justifyContent: "center" }}
                         >
                             <img
-                                src="/me.jpeg"
-                                alt="Profile"
+                                src={personalInfo.profileImage}
+                                alt={personalInfo.profileImageAlt}
                                 style={{
                                     width: "100%",
                                     maxWidth: "300px",
@@ -62,17 +63,15 @@ const About = () => {
                             viewport={{ once: true }}
                             style={{ flex: "2 1 400px", textAlign: "left" }}
                         >
-                            <p style={{ fontSize: "1.1rem", marginBottom: "1.5rem", color: "var(--text-secondary)" }}>
-                                I am an engineering graduate with a <strong className="animate-text">B.Tech in Artificial Intelligence and Data Science</strong>, driven by a passion for building intelligent and user-centric technology solutions. My academic foundation is rooted in <strong className="animate-text">Machine Learning</strong> and data-driven problem solving, which I apply to create practical, AI-powered applications.
-                            </p>
-
-                            <p style={{ fontSize: "1.1rem", marginBottom: "1.5rem", color: "var(--text-secondary)" }}>
-                                My experience spans the full development lifecycle—from <strong className="animate-text">problem analysis and system design</strong> to <strong className="animate-text">deployment and technical documentation</strong>. I thrive in environments where technical accuracy meets creative development.
-                            </p>
-
-                            <p style={{ fontSize: "1.1rem", marginBottom: "0", color: "var(--text-secondary)" }}>
-                                My mission is to simplify technology through <strong className="animate-text">"Vibe Coding"</strong>—merging intuitive design with intelligent automation to make digital workflows accessible and guiding.
-                            </p>
+                            {aboutConfig.paragraphs.map((paragraph, index) => (
+                                <p key={index} style={{
+                                    fontSize: "1.3rem",
+                                    marginBottom: index < aboutConfig.paragraphs.length - 1 ? "1.5rem" : "0",
+                                    color: "var(--text-secondary)"
+                                }}>
+                                    {paragraph}
+                                </p>
+                            ))}
                         </motion.div>
                     </div>
                 </motion.div>

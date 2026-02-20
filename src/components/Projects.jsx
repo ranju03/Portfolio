@@ -1,27 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-
-const projects = [
-    {
-        title: "AI Chatbot Assistant",
-        description: "An intelligent conversational agent built with NLP techniques and Transformer models to assist users in real-time.",
-        tags: ["Python", "TensorFlow", "React", "FastAPI"],
-        links: { github: "#", demo: "#" },
-    },
-    {
-        title: "Predictive Analytics Dashboard",
-        description: "A data visualization platform that leverages machine learning to forecast trends and provide actionable insights.",
-        tags: ["Python", "Pandas", "D3.js", "Flask"],
-        links: { github: "#", demo: "#" },
-    },
-    {
-        title: "Cloud Automation Workflow",
-        description: "A comprehensive automation suite for deploying and managing containerized applications on AWS.",
-        tags: ["Docker", "AWS", "Bash", "Terraform"],
-        links: { github: "#", demo: "#" },
-    },
-];
+import { projectsConfig } from "../data/portfolioData.jsx";
 
 const Projects = () => {
     // Stagger animation variants
@@ -49,8 +29,8 @@ const Projects = () => {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     viewport={{ once: false, amount: 0.1 }}
                 >
-                    <h2 style={{ textAlign: "center", fontSize: "2.5rem", marginBottom: "4rem" }}>
-                        <span className="animate-text">My</span> <span className="text-gradient">Projects</span>
+                    <h2 style={{ textAlign: "center", fontSize: "3.2rem", marginBottom: "4rem" }}>
+                        <span className="animate-text">{projectsConfig.title.main}</span> <span className="text-gradient">{projectsConfig.title.accent}</span>
                     </h2>
 
                     <motion.div
@@ -60,7 +40,7 @@ const Projects = () => {
                         viewport={{ once: true }}
                         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "30px" }}
                     >
-                        {projects.map((project, index) => (
+                        {projectsConfig.items.map((project, index) => (
                             <motion.div
                                 key={index}
                                 variants={item}
@@ -82,12 +62,12 @@ const Projects = () => {
                                 onMouseLeave={(e) => e.target.style.borderColor = "rgba(255,255,255,0.05)"}
                             >
                                 <div>
-                                    <h3 className="animate-text" style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{project.title}</h3>
-                                    <p style={{ color: "var(--text-secondary)", marginBottom: "1.5rem" }}>{project.description}</p>
+                                    <h3 className="animate-text" style={{ fontSize: "1.8rem", marginBottom: "1rem" }}>{project.title}</h3>
+                                    <p style={{ color: "var(--text-secondary)", marginBottom: "1.5rem", fontSize: "1.15rem" }}>{project.description}</p>
                                     <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "2rem" }}>
                                         {project.tags.map((tag, i) => (
                                             <span key={i} style={{
-                                                fontSize: "0.85rem",
+                                                fontSize: "1rem",
                                                 color: "var(--accent-cyan)",
                                                 background: "rgba(16, 185, 129, 0.1)",
                                                 padding: "5px 12px",
@@ -99,18 +79,22 @@ const Projects = () => {
                                     </div>
                                 </div>
                                 <div style={{ display: "flex", gap: "20px" }}>
-                                    <a href={project.links.github} style={{ color: "white", fontSize: "1.2rem", transition: "color 0.3s" }} title="View Code"
-                                        onMouseEnter={(e) => e.target.style.color = "var(--accent-cyan)"}
-                                        onMouseLeave={(e) => e.target.style.color = "white"}
-                                    >
-                                        <FaGithub />
-                                    </a>
-                                    <a href={project.links.demo} style={{ color: "white", fontSize: "1.2rem", transition: "color 0.3s" }} title="Live Demo"
-                                        onMouseEnter={(e) => e.target.style.color = "var(--accent-cyan)"}
-                                        onMouseLeave={(e) => e.target.style.color = "white"}
-                                    >
-                                        <FaExternalLinkAlt />
-                                    </a>
+                                    {project.links.github && (
+                                        <a href={project.links.github} style={{ color: "white", fontSize: "1.5rem", transition: "color 0.3s" }} title="View Code"
+                                            onMouseEnter={(e) => e.target.style.color = "var(--accent-cyan)"}
+                                            onMouseLeave={(e) => e.target.style.color = "white"}
+                                        >
+                                            <FaGithub />
+                                        </a>
+                                    )}
+                                    {project.links.demo && (
+                                        <a href={project.links.demo} style={{ color: "white", fontSize: "1.5rem", transition: "color 0.3s" }} title="Live Demo"
+                                            onMouseEnter={(e) => e.target.style.color = "var(--accent-cyan)"}
+                                            onMouseLeave={(e) => e.target.style.color = "white"}
+                                        >
+                                            <FaExternalLinkAlt />
+                                        </a>
+                                    )}
                                 </div>
                             </motion.div>
                         ))}
